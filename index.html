@@ -1,24 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeatherApp</title>
+    <title>Погода</title>
     <link rel="stylesheet" href="./style.css">
 </head>
-<body>
-    <div class="container">
-        <input type="text" class="input">
-        <button class="btn">button</button>
-    </div>
-    <div class="block">
-        <h2 class="city"></h2>
-        <p class="desc"></p>
-        <div class="humd"></div>
-        <div class="deg"></div>
-        <div class="wind"></div>
-    </div>
+<body data-theme="default">
+    <div class="sky" aria-hidden="true"></div>
+
+    <main class="app">
+        <header class="header">
+            <h1 class="logo">⛅ Погода</h1>
+            <form class="search">
+                <input type="search" class="input" placeholder="Введите город" aria-label="Город" autocomplete="off">
+                <button type="submit" class="btn">Найти</button>
+                <button type="button" class="btn btn-geo" title="Моё местоположение" aria-label="Моё местоположение">📍</button>
+            </form>
+        </header>
+
+        <nav class="recent" aria-label="Недавние города"></nav>
+
+        <p class="status" role="status"></p>
+        <div class="loader" hidden></div>
+
+        <div class="content" hidden>
+            <section class="card current">
+                <div>
+                    <h2 class="city"></h2>
+                    <p class="date"></p>
+                    <p class="deg"></p>
+                    <p class="desc"></p>
+                </div>
+                <div class="icon" aria-hidden="true"></div>
+            </section>
+
+            <section class="details">
+                <div class="card tile"><span>Ощущается как</span><strong class="feels"></strong></div>
+                <div class="card tile"><span>Влажность</span><strong class="humd"></strong></div>
+                <div class="card tile"><span>Ветер</span><strong class="wind"></strong></div>
+                <div class="card tile"><span>Давление</span><strong class="pressure"></strong></div>
+                <div class="card tile"><span>Восход</span><strong class="sunrise"></strong></div>
+                <div class="card tile"><span>Закат</span><strong class="sunset"></strong></div>
+            </section>
+
+            <section class="card">
+                <h3>Ближайшие 24 часа</h3>
+                <ul class="hourly"></ul>
+            </section>
+
+            <section class="card">
+                <h3>Прогноз по дням</h3>
+                <ul class="daily"></ul>
+            </section>
+        </div>
+    </main>
+
     <script src="./script.js"></script>
 </body>
 </html>
